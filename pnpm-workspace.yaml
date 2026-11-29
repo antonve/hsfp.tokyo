@@ -1,0 +1,6 @@
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+
+overrides:
+  satori@0.33.5>fflate: 0.7.5
