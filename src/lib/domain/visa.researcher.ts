@@ -7,7 +7,6 @@ import {
   matchOf,
   mergeMatches,
 } from '@lib/domain/matching.helpers'
-import { errorMessages } from '@lib/domain/errors'
 import { z } from 'zod'
 
 export const formConfig: FormConfig = {
@@ -52,7 +51,7 @@ export const formConfig: FormConfig = {
         id: 'salary',
         type: 'NUMBER',
         config: {
-          min: 3_000_000,
+          min: 0,
         },
         faqCount: 3,
         maxPoints: 40,
@@ -340,11 +339,10 @@ const matchers: Matcher<ResearcherQualifications>[] = [
     if (salary >= 4_000_000 && age < 30) {
       return matchOf('4m_plus', 10)
     }
-    if (salary >= 3_000_000) {
-      return NO_MATCHES
-    }
 
-    throw new Error(errorMessages.salaryTooLow)
+    // Unlike technical and business management, academic research (1号イ) has
+    // no minimum salary: Article 1 of 平成26年法務省令第37号.
+    return NO_MATCHES
   },
   function matchAge(q) {
     const age = q.age ?? 100
