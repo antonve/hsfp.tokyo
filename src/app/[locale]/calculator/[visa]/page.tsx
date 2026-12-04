@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { formConfigForVisa } from '@lib/domain/form'
+import { formConfigForVisa, minimumSalary } from '@lib/domain/form'
 import { getVisaTypeLabel, getOGTranslator, OG_WIDTH, OG_HEIGHT } from '@lib/og'
 import { HSFP_QUALIFICATION_THRESHOLD } from '@lib/domain/constants'
 import {
@@ -113,12 +113,14 @@ export default async function Page({ params }: Props) {
               {t('requirements.heading')}
             </h2>
             <ul className="space-y-2">
-              <li className="flex items-start gap-3">
-                <CheckCircleIcon className="w-5 h-5 text-zinc-400 mt-0.5 flex-shrink-0" />
-                <span className="text-zinc-700 dark:text-zinc-300">
-                  {t('requirements.salary')}
-                </span>
-              </li>
+              {minimumSalary(formConfig) > 0 && (
+                <li className="flex items-start gap-3">
+                  <CheckCircleIcon className="w-5 h-5 text-zinc-400 mt-0.5 flex-shrink-0" />
+                  <span className="text-zinc-700 dark:text-zinc-300">
+                    {t('requirements.salary')}
+                  </span>
+                </li>
+              )}
               <li className="flex items-start gap-3">
                 <CheckCircleIcon className="w-5 h-5 text-zinc-400 mt-0.5 flex-shrink-0" />
                 <span className="text-zinc-700 dark:text-zinc-300">

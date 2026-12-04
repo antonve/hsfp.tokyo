@@ -3,7 +3,6 @@ import {
   calculatePoints,
 } from '@lib/domain/visa.researcher'
 import 'jest-extended'
-import { errorMessages } from './errors'
 
 type TestCase = [ResearcherQualifications, number, string[]]
 
@@ -30,6 +29,8 @@ describe('point calculation: researcher visa', () => {
     [{ salary: 5_000_000, age: 34 }, 25, ['5m_plus', 'under_35y']],
     [{ salary: 5_000_000, age: 35 }, 5, ['under_40y']],
     [{ salary: 3_000_000, age: 25 }, 15, ['under_30y']],
+    // academic research (1号イ) has no minimum salary
+    [{ salary: 2_999_999, age: 24 }, 15, ['under_30y']],
 
     // age
     [{ age: 29 }, 15, ['under_30y']],
@@ -139,10 +140,4 @@ describe('point calculation: researcher visa', () => {
       expect(points).toBe(expectedPoints)
     },
   )
-
-  test('calculate({ salary: 2999999}) throws error', () => {
-    expect(() => {
-      calculatePoints({ salary: 2_999_999, age: 24 })
-    }).toThrow(errorMessages.salaryTooLow)
-  })
 })
