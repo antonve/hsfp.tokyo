@@ -11,6 +11,7 @@ import {
   formConfig as engineerForm,
   EngineerQualifications,
 } from '@lib/domain/visa.engineer'
+import { formConfig as researcherForm } from '@lib/domain/visa.researcher'
 import { withCompletedPrompt } from '@lib/domain/prompts'
 import { renderWithIntl } from '../test-utils/renderWithIntl'
 
@@ -75,6 +76,37 @@ describe('NumberPrompt', () => {
     )
 
     fireEvent.click(screen.getByRole('button', { name: /continue/i }))
+    expect(screen.getByText(/a value is required/i)).toBeInTheDocument()
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  it('treats a cleared required input as unanswered', () => {
+    // Researcher salary has no minimum, so only the required check stops an
+    // emptied field from being saved as ¥0.
+    const onSubmit = jest.fn()
+    const prompt = researcherForm.sections.job?.find(p => p.id === 'salary')
+    if (prompt?.type !== 'NUMBER') throw new Error('expected salary prompt')
+
+    renderWithIntl(
+      <NumberPrompt
+        qualifications={QualificationsSchema.parse({
+          v: VisaType.Researcher,
+          completed: 0,
+          s: 'test-session',
+        })}
+        visaType={VisaType.Researcher}
+        section="job"
+        prompt={prompt}
+        overallPromptIndex={0}
+        onSubmit={onSubmit}
+      />,
+    )
+
+    const input = screen.getByRole('textbox')
+    fireEvent.change(input, { target: { value: '2500000' } })
+    fireEvent.change(input, { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: /continue/i }))
+
     expect(screen.getByText(/a value is required/i)).toBeInTheDocument()
     expect(onSubmit).not.toHaveBeenCalled()
   })

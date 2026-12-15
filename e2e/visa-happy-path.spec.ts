@@ -9,6 +9,7 @@ async function walkToResults(
   locale: string,
   visa: string,
   radioSelector: RadioSelector = 'first',
+  salary = '3000000',
 ) {
   // Walk prompts until we've submitted salary (required for non-error results),
   // then jump to results using the page-level shortcut.
@@ -35,7 +36,7 @@ async function walkToResults(
       await expect(textInput).toBeVisible()
       const name = await textInput.getAttribute('name')
 
-      const value = name === 'salary' ? '3000000' : name === 'age' ? '30' : '0'
+      const value = name === 'salary' ? salary : name === 'age' ? '30' : '0'
 
       willSubmitSalary = name === 'salary'
       await textInput.fill(value)
@@ -126,4 +127,29 @@ test('happy path: engineer (last radio)', async ({ page }) => {
   await walkToResults(page, 'en', 'engineer', 'last')
 
   await expect(page.getByRole('link', { name: /edit answers/i })).toBeVisible()
+})
+
+// Academic research (1号イ) has no minimum salary, unlike the other two
+// categories: see Article 1 of the HSFP ordinance (平成26年法務省令第37号).
+test('researcher: salary below ¥3M still counts', async ({ page }) => {
+  await page.goto('/en/calculator/researcher')
+  await expect(page.getByText(/minimum annual salary/i)).toHaveCount(0)
+
+  await page.getByRole('link', { name: 'Start Calculator' }).click()
+  await expect(page).not.toHaveURL(/\/calculator\/researcher$/)
+  await walkToResults(page, 'en', 'researcher', 'first', '2500000')
+
+  await expect(page.getByText(/minimum annual salary/i)).toHaveCount(0)
+  await expect(page.getByText(/you need \d+ more points/i)).toBeVisible()
+  // Points from the other answers must not be wiped out by the salary.
+  await expect(page.getByText(/you need 70 more points/i)).toHaveCount(0)
+})
+
+test('engineer: landing page lists the ¥3M minimum salary', async ({
+  page,
+}) => {
+  await page.goto('/en/calculator/engineer')
+  await expect(
+    page.getByText('Minimum annual salary of ¥3,000,000'),
+  ).toBeVisible()
 })

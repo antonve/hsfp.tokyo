@@ -127,7 +127,9 @@ export function NumberPrompt({
             onChange={e => {
               const { value } = e.target
               const numberValue = Number(value.replace(/,/g, ''))
-              setValue(numberValue)
+              setValue(
+                value === '' && prompt.required ? undefined : numberValue,
+              )
               setValidationError(undefined)
             }}
             onKeyDown={e => {

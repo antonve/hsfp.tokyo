@@ -202,6 +202,14 @@ export function getOverallPromptIndex(
   return promptsBeforeSection[section] + promptIndex
 }
 
+/** The visa's minimum annual salary in yen, or 0 when it has none. */
+export function minimumSalary(formConfig: FormConfig) {
+  const prompt = Object.values(formConfig.sections)
+    .flat()
+    .find(it => it?.id === 'salary')
+  return prompt?.type === 'NUMBER' ? (prompt.config.min ?? 0) : 0
+}
+
 export function formConfigForVisa(visa: string) {
   switch (visa) {
     case 'researcher':

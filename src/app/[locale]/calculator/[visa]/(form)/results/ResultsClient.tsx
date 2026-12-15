@@ -1,7 +1,7 @@
 'use client'
 
 import { Criteria } from '@lib/domain'
-import { formConfigForVisa } from '@lib/domain/form'
+import { formConfigForVisa, minimumSalary } from '@lib/domain/form'
 import {
   calculatePoints,
   encodeQualifications,
@@ -107,8 +107,10 @@ export default function ResultsClient({ visa }: Props) {
   const visaType = t(`visa_type.${formConfig.visaType}`)
   const firstSection = formConfig.order[0]
   const editUrl = `/calculator/${visa}/${firstSection}/1?q=${encodeQualifications(qualifications)}`
+  const salaryFloor = minimumSalary(formConfig)
   const missingSalary =
-    qualifications.salary === undefined || qualifications.salary < 3_000_000
+    salaryFloor > 0 &&
+    (qualifications.salary === undefined || qualifications.salary < salaryFloor)
 
   if (isOutdated) {
     return <OutdatedStateError visaSlug={formConfig.visaType} />
