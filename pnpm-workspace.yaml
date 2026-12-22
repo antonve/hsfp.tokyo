@@ -4,3 +4,8 @@ allowBuilds:
 
 overrides:
   satori@0.33.5>fflate: 0.7.5
+  # Test tooling only. Jest 30.5 caps these below the fixed majors.
+  # Drop each one when Jest's own range reaches the fix.
+  glob@>=9 <14.0.6: 14.0.9
+  minimatch@>=9 <11.0.8: 11.0.12
+  parse5@>=7 <8.1.1: 8.1.1
