@@ -3,7 +3,6 @@ allowBuilds:
   '@swc/core': false
 
 overrides:
-  satori@0.33.5>fflate: 0.7.5
   # Test tooling only. Jest 30.5 caps these below the fixed majors.
   # Drop each one when Jest's own range reaches the fix.
   glob@>=9 <14: ^14.0.9

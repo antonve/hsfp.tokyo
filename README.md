@@ -38,7 +38,7 @@ pnpm lint     # Run ESLint
 
 - [Next.js](https://nextjs.org/) - React framework
 - [Tailwind CSS](https://tailwindcss.com/) - Styling
-- [next-intl](https://next-intl-docs.vercel.app/) - Internationalization
+- [next-intl](https://next-intl.dev/) - Internationalization
 
 ## License
 
