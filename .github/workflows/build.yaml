@@ -45,6 +45,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: playwright-evidence
+          retention-days: 3
           path: |
             playwright-report/
             test-results/
